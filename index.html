@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Таблица боеприпасов · Way of the Hunter</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/game-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="brand">WAY OF THE HUNTER</p>
+      <h1>Таблица боеприпасов</h1>
+      <p>Совместимость по энергии попадания в игре</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="filters" aria-label="Выбор карты и снаряжения">
+      <label>Карта
+        <select id="map">
+          <option value="">Все карты</option>
+          <option value="0">Долина Нез-Перс</option>
+          <option value="1">Трансильвания</option>
+          <option value="2">Побережье Авроры</option>
+          <option value="3">Равнины Тикамун</option>
+          <option value="4">Парк Матарики</option>
+          <option value="5">Заповедник «Линтукото»</option>
+          <option value="6">Остров Элкрест</option>
+        </select>
+      </label>
+      <div class="picker-field">
+        <span id="weapon-label">Оружие · по энергии на 100 м</span>
+        <button class="picker-trigger" id="weapon" type="button" aria-haspopup="dialog" aria-controls="picker" aria-labelledby="weapon-label weapon-value"><span id="weapon-value"></span></button>
+      </div>
+      <div class="picker-field">
+        <span id="ammo-label">Боеприпас · энергия на 100 м</span>
+        <button class="picker-trigger" id="ammo" type="button" aria-haspopup="dialog" aria-controls="picker" aria-labelledby="ammo-label ammo-value"><span id="ammo-value"></span></button>
+      </div>
+    </section>
+    <dialog id="picker" class="picker" aria-labelledby="picker-title">
+      <div class="picker-shell">
+        <div class="picker-heading">
+          <h2 id="picker-title"></h2>
+          <form method="dialog"><button class="picker-close" type="submit" aria-label="Закрыть">×</button></form>
+        </div>
+        <div id="weapon-categories" class="picker-categories" role="group" aria-label="Категория оружия" hidden>
+          <button type="button" value="" aria-pressed="true">Всё оружие</button>
+          <button type="button" value="RIFLES" aria-pressed="false">Винтовки</button>
+          <button type="button" value="SHOTGUNS" aria-pressed="false">Дробовики</button>
+          <button type="button" value="BOWS" aria-pressed="false">Луки</button>
+          <button type="button" value="CROSSBOWS" aria-pressed="false">Арбалеты</button>
+        </div>
+        <label class="picker-search">Поиск<input id="picker-search" type="search" autofocus></label>
+        <div class="picker-content">
+          <ul id="picker-list" class="picker-list" aria-labelledby="picker-title"></ul>
+          <div class="picker-preview" aria-hidden="true">
+            <p id="preview-hint">Наведите на строку для просмотра</p>
+            <img id="preview-image" alt="" hidden>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <section class="panel" aria-labelledby="matrix-title">
+      <div class="toolbar">
+        <div><h2 id="matrix-title">Животные по дистанциям</h2><p id="selection"></p></div>
+        <div class="search">
+          <label>Поиск животных<input type="search" id="search" placeholder="Например, лань"></label>
+          <label>Ранг<select id="tier"><option value="">Все</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="matrix-title">
+        <table aria-label="Пригодность боеприпаса по игровой энергии">
+          <colgroup><col class="animal-column"><col class="range-column"><col span="11"></colgroup>
+          <thead id="head"></thead><tbody id="body"></tbody>
+        </table>
+      </div>
+      <div class="panel-foot">
+        <div class="legend" aria-label="Обозначения">
+          <span class="legend-optimal">Подходит</span><span class="legend-near">Близко к диапазону</span><span class="legend-empty">Вне диапазона или нет оценки</span>
+        </div>
+        <span id="count" aria-live="polite"></span>
+      </div>
+    </section>
+    <p id="note">Значения относятся к Way of the Hunter. <a href="https://toolbox.byteset.io/ammo">Источник игровых данных</a>.</p>
+    <noscript>Для переключения оружия включите JavaScript в браузере.</noscript>
+  </main>
+</body>
+</html>
